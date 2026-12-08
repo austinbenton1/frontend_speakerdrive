@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Check, X, Sparkles, Rocket, Zap, TrendingUp, Calendar, Target } from "lucide-react";
+import { Check, X, Rocket, Zap, TrendingUp, Calendar, Target } from "lucide-react";
 import { HeaderFinal } from "@/components/layout/HeaderFinal";
 import { Footer5 } from "@/components/layout/Footer";
 import {
@@ -173,23 +173,6 @@ export default function PricingPage() {
 
   const plans: PricingPlan[] = [
     {
-      name: "LAUNCH",
-      subtitle: "Start booking paid gigs",
-      icon: <Sparkles className="h-10 w-10" />,
-      ctaLink: signupUrl,
-      ctaText: "Start Free Trial",
-      priceHeading: "$49",
-      priceSubtext: "Full Featured Trial • Cancel anytime",
-      features: [
-        { text: "Unlimited Search & Discovery" },
-        { text: "Autopilot Messaging" },
-        { text: "50 Unlocks per Month" },
-        { text: "No Contracts (Cancel Anytime)" },
-        { text: "Bulk Lead Exports", disabled: true },
-        { text: "Export to CRM (Webhooks)", disabled: true }
-      ]
-    },
-    {
       name: "SCALE",
       subtitle: "Build steady revenue",
       icon: <Rocket className="h-10 w-10" />,
@@ -293,7 +276,7 @@ export default function PricingPage() {
           {/* Pricing Cards */}
           <section className="pb-8">
             <div className="mx-auto max-w-5xl px-4">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+              <div className="mx-auto grid max-w-3xl grid-cols-1 md:grid-cols-2 gap-8 items-center">
                 {plans.map((plan, index) => (
                   <PricingCard key={index} plan={plan} />
                 ))}
@@ -395,13 +378,7 @@ export default function PricingPage() {
                 <h2 className="text-2xl font-bold mb-6">Do The Math: SpeakerDrive Pays for Itself</h2>
                 
                 <div className="bg-white rounded-xl p-8 shadow-lg border border-gray-200">
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-                    <div className="space-y-2">
-                      <p className="font-bold text-gray-900">LAUNCH Plan:</p>
-                      <p className="text-sm text-gray-600">Book ONE $1,500 gig</p>
-                      <p className="text-green-600 font-bold">= Paid for 4+ years</p>
-                    </div>
-                    
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
                     <div className="space-y-2">
                       <p className="font-bold text-gray-900">SCALE Plan:</p>
                       <p className="text-sm text-gray-600">Book ONE $5,000 gig</p>
@@ -431,13 +408,7 @@ export default function PricingPage() {
             <div className="max-w-4xl mx-auto px-4 text-center">
               <h2 className="text-2xl font-bold text-white mb-8">Which plan is right for you?</h2>
               
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-                <div className="text-center p-6 rounded-lg bg-white/10 backdrop-blur">
-                  <div className="text-3xl mb-3">🚀</div>
-                  <h3 className="font-bold mb-2 text-white">Starting out?</h3>
-                  <p className="text-sm text-white/90">LAUNCH gets you in the game with focused, strategic outreach</p>
-                </div>
-                
+              <div className="mx-auto grid max-w-2xl grid-cols-1 md:grid-cols-2 gap-6 mb-12">
                 <div className="text-center p-6 rounded-lg bg-white/20 backdrop-blur border-2 border-white/30">
                   <div className="text-3xl mb-3">📈</div>
                   <h3 className="font-bold mb-2 text-white">Ready to grow?</h3>
