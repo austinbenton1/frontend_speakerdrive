@@ -31,6 +31,8 @@ interface PricingPlan {
   ctaText?: string;
   priceHeading: React.ReactNode;
   priceSubtext: string;
+  /** A second line under the price (the quarterly saving). */
+  priceNote?: string;
   isPopular?: boolean;
   features: PricingFeature[];
 }
@@ -83,7 +85,13 @@ function PricingCard({ plan }: PricingCardProps) {
             {plan.priceHeading}
             <span className="text-sm font-normal text-gray-500">/mo</span>
           </div>
-          <p className="text-gray-500 text-xs mt-2">{plan.priceSubtext}</p>
+          {/* Fixed height, so the cards do not jump when the switch flips. */}
+          <div className="mt-2 min-h-[34px]">
+            <p className="text-gray-500 text-xs">{plan.priceSubtext}</p>
+            {plan.priceNote && (
+              <p className="text-green-600 text-xs font-semibold mt-0.5">{plan.priceNote}</p>
+            )}
+          </div>
         </div>
 
         {/* CTA Button */}
@@ -150,6 +158,11 @@ const PRICING_FAQ_ITEMS = [
 export default function PricingPage() {
   // Affiliate tracking
   const [signupUrl, setSignupUrl] = useState('https://app.speakerdrive.com/signup');
+  // Monthly or every 3 months: the same two prices the app sells
+  // (subscription_offers: Starter Quarterly $249 for 600, Premium Quarterly
+  // $599 for 2,250). The per-month figure rounds as the app's table does.
+  const [billing, setBilling] = useState<"monthly" | "quarterly">("monthly");
+  const quarterly = billing === "quarterly";
 
   // Listen for affiliate ID changes and update signup URL
   useEffect(() => {
@@ -178,17 +191,20 @@ export default function PricingPage() {
       icon: <Rocket className="h-10 w-10" />,
       ctaLink: signupUrl,
       ctaText: "Start Free Trial",
-      priceHeading: (
+      priceHeading: quarterly ? (
+        <>$83 </>
+      ) : (
         <>
           $99 <span className="text-base text-gray-400 line-through ml-2">$149</span>
         </>
       ),
-      priceSubtext: "Full Featured Trial • Cancel anytime",
+      priceSubtext: quarterly ? "Billed $249 quarterly" : "Full Featured Trial • Cancel anytime",
+      priceNote: quarterly ? "Save 16% vs monthly" : undefined,
       isPopular: true,
       features: [
         { text: "Unlimited Search & Discovery" },
         { text: "Autopilot Messaging" },
-        { text: "200 Unlocks per Month" },
+        { text: quarterly ? "600 Unlocks per Quarter (Upfront)" : "200 Unlocks per Month" },
         { text: "No Contracts (Cancel Anytime)" },
         { text: "Bulk Lead Exports" },
         { text: "Export to CRM (Webhooks)", disabled: true }
@@ -200,16 +216,19 @@ export default function PricingPage() {
       icon: <Zap className="h-10 w-10" />,
       ctaLink: signupUrl,
       ctaText: "Start Free Trial",
-      priceHeading: (
+      priceHeading: quarterly ? (
+        <>$200 </>
+      ) : (
         <>
           $249 <span className="text-base text-gray-400 line-through ml-2">$399</span>
         </>
       ),
-      priceSubtext: "Full Featured Trial • Cancel anytime",
+      priceSubtext: quarterly ? "Billed $599 quarterly" : "Full Featured Trial • Cancel anytime",
+      priceNote: quarterly ? "Save 20% vs monthly" : undefined,
       features: [
         { text: "Unlimited Search & Discovery" },
         { text: "Autopilot Messaging" },
-        { text: "750 Unlocks per Month" },
+        { text: quarterly ? "2,250 Unlocks per Quarter (Upfront)" : "750 Unlocks per Month" },
         { text: "No Contracts (Cancel Anytime)" },
         { text: "Bulk Lead Exports" },
         { text: "Export to CRM (Webhooks)" }
@@ -276,6 +295,37 @@ export default function PricingPage() {
           {/* Pricing Cards */}
           <section className="pb-8">
             <div className="mx-auto max-w-5xl px-4">
+              {/* Billing switch: the app's Monthly / Quarterly control, same words */}
+              <div className="mb-12 flex justify-center">
+                <div
+                  role="group"
+                  aria-label="Billing period"
+                  className="flex items-center rounded-full border border-gray-200 bg-slate-100 p-1 shadow-inner"
+                >
+                  {(["monthly", "quarterly"] as const).map((seg) => {
+                    const active = billing === seg;
+                    return (
+                      <button
+                        key={seg}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setBilling(seg)}
+                        className={`flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-sm font-bold transition-all sm:px-5 ${
+                          active ? "bg-white text-slate-900 shadow" : "text-slate-500 hover:text-slate-700"
+                        }`}
+                      >
+                        {seg === "monthly" ? "Monthly" : "Quarterly"}
+                        {seg === "quarterly" && (
+                          <span className="whitespace-nowrap rounded-full bg-green-500 px-2 py-0.5 text-[10.5px] font-extrabold tracking-wide text-white">
+                            SAVE UP TO 20%
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               <div className="mx-auto grid max-w-3xl grid-cols-1 md:grid-cols-2 gap-8 items-center">
                 {plans.map((plan, index) => (
                   <PricingCard key={index} plan={plan} />
