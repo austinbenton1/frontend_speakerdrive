@@ -1,12 +1,14 @@
 "use client";
 
-// The TidyCal booking calendar, exactly as /demo has always loaded it: the
+// The TidyCal booking calendar: the
 // embed script goes into <head> on mount and comes out on unmount, and the
 // div below is what the script fills in. Used by /demo and /reviews.
 
 import { useEffect } from "react";
 
-const EMBED_SRC = "https://asset-tidycal.b-cdn.net/js/embed.js";
+// TidyCal's own address. The old CDN copy (asset-tidycal.b-cdn.net) began to
+// answer 403 by 12/10, and the calendar showed blank.
+const EMBED_SRC = "https://tidycal.com/js/embed.js";
 
 export function TidyCalEmbed({
   path = "austinbenton/speakerdrive",
