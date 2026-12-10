@@ -24,15 +24,16 @@ export default function DemoPage() {
         }
       />
 
-      <main className="pt-24">
+      {/* The site header sits in the page flow, so no top padding is needed here. */}
+      <main>
         {/* Demo Scheduling Section */}
-        <section className="relative bg-white py-16 sm:py-20">
+        <section className="relative bg-white pb-16 pt-6 sm:pb-20 sm:pt-10">
           <div className="container mx-auto max-w-4xl px-4 sm:px-6">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl sm:text-5xl font-extrabold text-gray-900 mb-4">
+            <div className="text-center mb-6 sm:mb-10">
+              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-gray-900 mb-3 sm:mb-4">
                 Schedule a Demo
-              </h2>
-              <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              </h1>
+              <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
                 Book a time to see how SpeakerDrive can help you find and book more speaking opportunities.
               </p>
             </div>
