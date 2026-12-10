@@ -82,7 +82,7 @@ export function HeaderFinal({ companyName, logo, links, hideNavigation }: Header
           : "bg-transparent"
       )}
     >
-      <div className="max-w-screen-lg mx-auto px-4 py-4 flex items-center justify-between">
+      <div className="max-w-screen-lg mx-auto px-4 py-3 md:py-4 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex-shrink-0 relative z-20">
           <span className="sr-only">{companyName}</span>
@@ -121,8 +121,8 @@ export function HeaderFinal({ companyName, logo, links, hideNavigation }: Header
           </div>
         </div>}
 
-        {/* Mobile menu button */}
-        <div className="md:hidden">
+        {/* Mobile menu button (flex, so the button adds no extra line height) */}
+        <div className="flex md:hidden">
           <button
             type="button"
             className="inline-flex items-center justify-center p-2 text-neutral-500 bg-white/90
@@ -168,7 +168,7 @@ export function HeaderFinal({ companyName, logo, links, hideNavigation }: Header
       {/* Mobile menu dropdown */}
       <motion.div
         className={cn(
-          "fixed top-[72px] left-0 right-0 bg-white z-[9999999] shadow-lg md:hidden overflow-hidden",
+          "fixed top-[60px] left-0 right-0 bg-white z-[9999999] shadow-lg md:hidden overflow-hidden",
           isMobileMenuOpen ? "block" : "hidden"
         )}
         initial={{ height: 0, opacity: 0 }}
