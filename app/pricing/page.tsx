@@ -149,7 +149,7 @@ const PRICING_FAQ_ITEMS = [
   },
   {
     question: "What integrations do you offer?",
-    answer: "SpeakerDrive provides webhook functionality for Premium plan holders. This allows you to push leads to most CRMs, email tools or marketing automation platforms. The Scale plan lets you download leads to a CSV."
+    answer: "On Premium, when a person replies to you, we can send that lead to most CRMs, email tools or marketing automation platforms. On Scale and Premium, you can download the leads who replied to you as a CSV."
   }
 ];
 
@@ -206,8 +206,8 @@ export default function PricingPage() {
         { text: "Autopilot Messaging" },
         { text: quarterly ? "600 Unlocks per Quarter (Upfront)" : "200 Unlocks per Month" },
         { text: "No Contracts (Cancel Anytime)" },
-        { text: "Bulk Lead Exports" },
-        { text: "Export to CRM (Webhooks)", disabled: true }
+        { text: "Download Your Replies" },
+        { text: "Send Replies to Your CRM", disabled: true }
       ]
     },
     {
@@ -230,8 +230,8 @@ export default function PricingPage() {
         { text: "Autopilot Messaging" },
         { text: quarterly ? "2,250 Unlocks per Quarter (Upfront)" : "750 Unlocks per Month" },
         { text: "No Contracts (Cancel Anytime)" },
-        { text: "Bulk Lead Exports" },
-        { text: "Export to CRM (Webhooks)" }
+        { text: "Download Your Replies" },
+        { text: "Send Replies to Your CRM" }
       ]
     }
   ];

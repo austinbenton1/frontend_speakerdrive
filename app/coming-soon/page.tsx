@@ -38,7 +38,7 @@ const PRICING_FAQ_ITEMS = [
   {
     question: "What integrations do you offer?",
     answer:
-      "SpeakerDrive provides webhook functionality that allows you to push leads to most CRMs, email tools or marketing automation platforms. If you have specific integration questions, please reach out to our support team."
+      "On Premium, when a person replies to you, we can send that lead to most CRMs, email tools or marketing automation platforms. If you have specific integration questions, please reach out to our support team."
   }
 ];
 
